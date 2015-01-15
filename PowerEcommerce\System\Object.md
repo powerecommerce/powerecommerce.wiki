@@ -1,27 +1,76 @@
 ```
-use \PowerEcommerce\System\Object;
-use \PowerEcommerce\System\Data\Integer;
-use \PowerEcommerce\System\Data\String;
+<?php
+
+require_once 'vendor/autoload.php';
+
+use PowerEcommerce\System\Data\Integer;
+use PowerEcommerce\System\Data\String;
+use PowerEcommerce\System\Object;
 
 $obj = new Object('1234');
 
-$obj->isString(); //true
-$obj->isInteger(); //false
+var_dump( //true
+    $obj->isString()
+);
 
-$obj->getValue(); //string: 1234
-$obj->setValue(1234)->getValue(); //integer: 1234
-$obj->toString(); //string 1234
+var_dump( //false
+    $obj->isInteger()
+);
 
-$obj->getHashCode(); //1...
-$obj->factory()->getHashCode(); //2... 
+var_dump( //string '1234'
+    $obj->getValue()
+);
 
-$obj->getValue(); //integer 1234
-$obj->clear()->defaults('nice')->getValue(); //string: nice
+var_dump( //int 1234
+    $obj->setValue(1234)->getValue()
+);
 
-$cast = $obj->cast(new String('?')); //String: nice
-$cast = $obj->cast(new Integer()); //Exception: String is not an integer
+var_dump( //string '1234'
+    $obj->toString()
+);
 
-$obj->factory(1); //Object: 1
-$obj->factory(new Integer(1)); //Integer: 1
-$obj->factory(); //Object: nice
+var_dump( //string '000000001aff6483000000002a048a55'
+    $obj->getHashCode()
+);
+
+var_dump( //string '000000001aff6482000000002a048a55'
+    $obj->factory()->getHashCode()
+);
+
+var_dump( //int 1234
+    $obj->getValue()
+);
+
+var_dump( //string 'nice'
+    $obj->clear()
+        ->defaults('nice')
+        ->getValue()
+);
+
+var_dump( //object(PowerEcommerce\System\Data\String)[3]
+            //protected 'value' => string 'nice' (length=4)
+    $obj->cast(new String('?'))
+);
+
+try {
+    $cast = $obj->cast(new Integer());
+} catch (\Exception $e) {
+    //Exception: String is not an integer
+};
+
+var_dump( //object(PowerEcommerce\System\Object)[4]
+            //protected 'value' => int 1
+    $obj->factory(1)
+);
+
+var_dump( //object(PowerEcommerce\System\Data\Integer)[4]
+            //protected 'value' =>
+                //object(GMP)[10]
+    $obj->factory(new Integer(1))
+);
+
+var_dump( //object(PowerEcommerce\System\Object)[4]
+            //protected 'value' => string 'nice' (length=4)
+    $obj->factory()
+);
 ```
