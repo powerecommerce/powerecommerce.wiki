@@ -1,5 +1,5 @@
 # System
 ### Data Types
-[Object](https://github.com/powerecommerce/powerecommerce/wiki/PowerEcommerce%5CSystem%5CObject) PowerEcommerce\System\Object
+[Object - PowerEcommerce\System\Object](https://github.com/powerecommerce/powerecommerce/wiki/PowerEcommerce%5CSystem%5CObject) 
 
-[Acl](https://github.com/powerecommerce/powerecommerce/wiki/PowerEcommerce%5CSystem%5CSecurity%5CComponent%5CAcl) PowerEcommerce\System\Security\Component\Acl
+[Acl - PowerEcommerce\System\Security\Component\Acl](https://github.com/powerecommerce/powerecommerce/wiki/PowerEcommerce%5CSystem%5CSecurity%5CComponent%5CAcl) 
